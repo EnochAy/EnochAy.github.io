@@ -1,263 +1,425 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="navy">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Ayomide Fadeyi, data team lead specialising in analytics engineering, data quality and payment reconciliation for fintech, with SQL, PostgreSQL, dbt, Python, Power BI and AWS.">
-    <meta name="keywords" content="data team lead, analytics engineer, data manager, data quality, reconciliation, dbt, PostgreSQL, SQL, Power BI, Python, AWS, fintech, payments">
-    <title>Ayomide Fadeyi - Data Team Lead | Analytics Engineering & Data Quality</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="icon" href="imagefolder/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayomide Fadeyi | Data Team Lead: Analytics Engineering & Data Quality</title>
+  <meta name="description" content="Ayomide Fadeyi is a data team lead specialising in analytics engineering, data quality and payment reconciliation for fintech, working with SQL, PostgreSQL, dbt, Python, Power BI and AWS.">
+  <meta property="og:title" content="Ayomide Fadeyi | Data Team Lead">
+  <meta property="og:description" content="Analytics engineering, data quality and payment reconciliation for fintech.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="imagefolder/favicon.ico">
+  <style>
+:root{
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius: 14px;
+  --max: 1120px;
+}
+/* ===== THEMES: change data-theme on <html> to "navy", "light" or "dark" ===== */
+:root[data-theme="navy"]{
+  --bg:#F3F5FA; --surface:#FFFFFF; --text:#0F1B3D; --muted:#5A6788; --border:#E1E6F2;
+  --accent:#2F54EB; --accent-text:#FFFFFF; --accent-soft:#E7EDFF; --accent-soft-text:#1B3BB3;
+  --hero-bg:linear-gradient(135deg,#12285C 0%,#0A1A45 100%); --hero-text:#FFFFFF; --hero-muted:#C5D0EE;
+  --nav-bg:rgba(255,255,255,.92); --highlight:#F5A623; --shadow:0 6px 24px rgba(15,27,61,.08);
+}
+:root[data-theme="light"]{
+  --bg:#FFFFFF; --surface:#F7F8F6; --text:#17201E; --muted:#5E6A66; --border:#E4E8E5;
+  --accent:#0F766E; --accent-text:#FFFFFF; --accent-soft:#DDF3EF; --accent-soft-text:#0B5A53;
+  --hero-bg:#FFFFFF; --hero-text:#17201E; --hero-muted:#5E6A66;
+  --nav-bg:rgba(255,255,255,.94); --highlight:#D97706; --shadow:0 4px 18px rgba(23,32,30,.06);
+}
+:root[data-theme="dark"]{
+  --bg:#0D1117; --surface:#161B22; --text:#E6EDF3; --muted:#9AA7B5; --border:#263041;
+  --accent:#4C9AFF; --accent-text:#0D1117; --accent-soft:#17283F; --accent-soft-text:#9CC8FF;
+  --hero-bg:radial-gradient(1200px 500px at 20% -10%,#17283F 0%,#0D1117 65%); --hero-text:#E6EDF3; --hero-muted:#9AA7B5;
+  --nav-bg:rgba(13,17,23,.92); --highlight:#F2B84B; --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--highlight);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);color:var(--text);padding:8px 12px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:700}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-size:14px;letter-spacing:.5px}
+.links{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.links a{color:var(--muted);font-size:15px;font-weight:500}
+.links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:var(--accent-text)}
+.btn-ghost{border-color:currentColor;color:inherit}
+.nav .btn{padding:8px 16px;font-size:14px}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-text);padding:84px 0 72px;border-bottom:1px solid var(--border)}
+.hero .wrap{display:grid;grid-template-columns:1.35fr .65fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--highlight);margin-bottom:14px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+.hero p.lead{font-size:clamp(17px,2vw,20px);color:var(--hero-muted);margin:0 0 26px;max-width:36em}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--hero-muted);font-size:14px}
+.portrait{justify-self:center;width:min(260px,70vw);aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.25);box-shadow:0 12px 40px rgba(0,0,0,.25)}
+
+/* sections */
+section{padding:72px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:40em;margin:0 0 36px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--accent-soft);color:var(--accent-soft-text);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.strip{padding:26px 0;border-bottom:1px solid var(--border);background:var(--surface)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;color:var(--accent);margin-bottom:8px}
+.stat span{color:var(--muted);font-size:15px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card .body{padding:22px 24px 24px}
+.card h3{margin:0 0 4px;font-size:20px;line-height:1.25}
+.date{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card ul{margin:0 0 14px;padding-left:20px;color:var(--text)}
+.card li{margin:4px 0}
+.card img{width:100%;height:200px;object-fit:cover;object-position:top;background:var(--accent-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{font-size:13px;font-weight:600;background:var(--accent-soft);color:var(--accent-soft-text);padding:4px 10px;border-radius:8px}
+.feature{display:grid;grid-template-columns:1.1fr .9fr;margin-bottom:24px}
+.feature img{height:100%;min-height:300px;object-fit:cover;object-position:top left}
+.feature .body{padding:32px;display:flex;flex-direction:column;justify-content:center}
+.feature .badge{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--highlight);color:#1b1300;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+/* principles */
+.principle{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.principle .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent-soft);color:var(--accent-soft-text);font-weight:800;margin-bottom:12px}
+.principle h3{margin:0 0 6px;font-size:18px}
+.principle p{margin:0;color:var(--muted);font-size:15px}
+
+/* experience */
+.timeline{display:grid;gap:18px}
+.job{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:var(--radius);padding:22px 24px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;margin-bottom:8px}
+.job h3{margin:0;font-size:19px}
+.job .when{color:var(--muted);font-size:14px;font-weight:600}
+.job .where{color:var(--muted);margin:0 0 8px;font-size:15px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin:4px 0}
+
+/* skills + certs */
+.skillbox{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+.skillbox h3{margin:0 0 8px;font-size:16px;color:var(--accent)}
+.skillbox p{margin:0;color:var(--text);font-size:15px}
+.cert{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px}
+.cert b{display:block;font-size:16px}
+.cert span{color:var(--muted);font-size:14px}
+
+/* contact */
+.cta{background:var(--hero-bg);color:var(--hero-text);border-radius:22px;padding:48px 40px;text-align:center;border:1px solid var(--border)}
+.cta h2{margin-bottom:10px}
+.cta p{color:var(--hero-muted);max-width:34em;margin:0 auto 24px}
+.cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+footer{padding:28px 0 44px;color:var(--muted);font-size:14px;text-align:center}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero .wrap{grid-template-columns:1fr;text-align:left}
+  .portrait{order:-1;justify-self:start;width:140px}
+  .stats,.grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  .feature img{min-height:220px;height:240px}
+}
+@media (max-width:600px){
+  section{padding:52px 0}
+  .stats,.grid3,.grid2,.grid4{grid-template-columns:1fr}
+  .hero{padding:56px 0 48px}
+  .cta{padding:36px 22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
-<body class="bg-gradient-to-r from-blue-50 to-gray-100 font-sans">
-    <div class="container mx-auto px-4 py-8">
-        <!-- Navigation Bar -->
-        <nav class="sticky top-0 bg-white shadow-md p-4 z-10">
-            <ul class="flex justify-center space-x-6">
-                <li><a href="#profile" class="text-blue-600 hover:underline">Profile</a></li>
-                <li><a href="#experience" class="text-blue-600 hover:underline">Experience</a></li>
-                <li><a href="#projects" class="text-blue-600 hover:underline">Projects</a></li>
-                <li><a href="#skills" class="text-blue-600 hover:underline">Skills</a></li>
-                <li><a href="#certifications" class="text-blue-600 hover:underline">Certifications</a></li>
-            </ul>
-        </nav>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
 
-        <!-- Header Section -->
-        <header class="text-center mb-12">
-            <img src="imagefolder/ProfilePics.jpg" alt="Ayomide Fadeyi" class="w-32 h-32 rounded-full mx-auto mb-4">
-            <h1 class="text-4xl font-bold text-gray-800">Ayomide Fadeyi</h1>
-            <p class="text-xl text-gray-600">Data Team Lead | Analytics Engineering & Data Quality for Fintech</p>
-            <p class="text-gray-500">Lagos, Nigeria | ayomide.fadeyi1@gmail.com | +2348069248663</p>
-            <p class="text-gray-500">
-                <a href="https://linkedin.com/in/ayomide-fadeyi" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">LinkedIn</a> | 
-                <a href="https://github.com/EnochAy" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">GitHub</a> |
-                <a href="https://public.tableau.com/app/profile/ayomide.fadeyi/vizzes" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Tableau</a> | 
-                <a href="https://www.kaggle.com/ayomidefadeyi" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">Kaggle</a> |
-                <a href="https://x.com/ayomide_enoch" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">X</a>
-            </p>
-        </header>
-
-        <!-- Profile Section -->
-        <section id="profile" class="mb-12">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Profile</h2>
-            <p class="text-gray-700">
-                Data team lead with 6+ years across analytics, BI and database administration, specialising in payment reconciliation, data quality and analytics engineering for fintech. I lead data management, analytics and transaction monitoring at Proximaforte Limited, building tested, auditable pipelines and reporting with SQL, PostgreSQL, dbt, Python, Power BI and AWS. I also run DataBridge Talent NG, a talent and mentorship initiative for data professionals.
-            </p>
-        </section>
-
-        <!-- Work Experience Section -->
-        <section id="experience" class="mb-12">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Work Experience</h2>
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Team Lead, Data Management, Analytics & Transaction Monitoring, Proximaforte Limited</h3>
-                    <p class="text-gray-600">12/2025 - Present | Lagos, Nigeria</p>
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Lead a team of two serving 7 entities: pre-payment validation of payment records, gratuity processing and public-disbursement reporting.</li>
-                        <li>Lead the design of an enterprise data warehouse consolidating e-commerce, payment gateway, disbursement, digital bank, POS and reconciliation data, defining KPIs, schema and governance policies.</li>
-                        <li>Reduced query and reporting latency by 56%+ through PostgreSQL and SQL Server optimisation on AWS RDS.</li>
-                        <li>Set data strategy, governance and analytics roadmaps; mentor team members on SQL, BI and data quality practice.</li>
-                        <li>Tech Stack: PostgreSQL, SQL Server, AWS RDS, Power BI, Python</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Data Specialist, Proximaforte Limited</h3>
-                    <p class="text-gray-600">07/2025 - Present | Lagos, Nigeria</p>
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Resolved a ₦642M gap across 9,000+ gratuity payment records (2011-2024) with 100% accuracy, working with finance and field teams to tight deadlines.</li>
-                        <li>Delivered Power BI reporting on payment KPIs, transaction volume and settlement efficiency for the company's payment gateway (Payxy).</li>
-                        <li>Re-engineered Power BI reporting for the Optima platform with PostgreSQL functions and stored procedures, replacing complex DAX models to improve scalability and speed.</li>
-                        <li>Tech Stack: Power BI, PostgreSQL, Excel (Power Pivot, DAX), Python</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Database Administrator, Contec Global Limited</h3>
-                    <p class="text-gray-600">03/2025 - 07/2025 | Lagos, Nigeria</p>
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Supported migration from on-premise SQL Server to AWS RDS PostgreSQL, reducing operating costs by 30%.</li>
-                        <li>Designed and managed SQL Server AlwaysOn availability groups and failover clustering, ensuring 99.99% uptime.</li>
-                        <li>Implemented backup, recovery and security protocols; optimised workloads, improving query response times by 40%.</li>
-                        <li>Tech Stack: SQL Server, AlwaysOn, PostgreSQL, AWS RDS, Power BI</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Demand Planner, AAVA Brands Limited</h3>
-                    <p class="text-gray-600">01/2024 - 02/2025 | Lagos, Nigeria</p>
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Built a predictive demand forecasting model and led the team in automating demand planning with Excel Power Pivot (DAX), raising efficiency by 60% and reducing manual errors.</li>
-                        <li>Established a Sales and Operations Planning (S&OP) process, improving collaboration and resource utilisation.</li>
-                        <li>Tech Stack: Excel, Power Pivot, Oracle</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Data Analyst - Sales, Hayat Kimya Limited</h3>
-                    <p class="text-gray-600">08/2022 - 12/2023 | Lagos, Nigeria</p>
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Delivered sales analysis, forecasting and reporting across 100+ SKUs at national and divisional level, supporting average month-on-month volume growth of 1.5%.</li>
-                        <li>Built reporting structures for the sales team and handled data extraction, transformation and loading with Power Query.</li>
-                        <li>Tech Stack: Advanced Excel, SAP ERP, Power Query, Power BI</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="mb-12">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Projects</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2">
-                    <h3 class="text-xl font-semibold text-gray-800">Financial Data Quality & Reconciliation Platform</h3>
-                    <p class="text-gray-600">11/2026</p>
-                    <img src="imagefolder/recon-dashboard.png" alt="Reconciliation dashboard overview" class="w-full h-64 object-cover object-top rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Built an end-to-end reconciliation pipeline on synthetic payroll, disbursement and bank data, using Python, PostgreSQL, dbt and Power BI.</li>
-                        <li>Layered dbt project with 13 models and 39 tests; classifies six exception types with exposure amounts.</li>
-                        <li>Validated the detection logic against planted ground truth: 2,801 of 2,801 issues found, zero false alarms.</li>
-                        <li><a href="https://github.com/EnochAy/financial-data-reconciliation-platform" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Repository</a></li>
-                        <li>Tech Stack: Python, PostgreSQL, dbt, Docker, Power BI</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">End-to-End Cryptocurrency Analytics</h3>
-                    <p class="text-gray-600">06/2024 - 12/2024</p>
-                    <img src="imagefolder/crypto.jpg" alt="Cryptocurrency Analytics Dashboard" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Built a real-time ETL pipeline using CoinMarketCap API for cryptocurrency data.</li>
-                        <li>Created an interactive dashboard for real-time visualization.</li>
-                        <li><a href="https://github.com/EnochAy/End-to-End-Cryptocurrency-Analytics" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Repository</a></li>
-                        <li>Tech Stack: Python, MySQL, SQLAlchemy, Matplotlib, Dash</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">Powering Data for the Department of Energy - Building an ETL Pipeline</h3>
-                    <p class="text-gray-600">06/2025</p>
-                    <img src="imagefolder/DepartmentofEnergy.png" alt="DOE ETL Pipeline Diagram" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Designed and implemented an ETL pipeline to process energy consumption data.</li>
-                        <li>Integrated data from multiple sources into a centralized PostgreSQL database.</li>
-                        <li>Automated data cleaning and transformation using Python and Airflow.</li>
-                        <li><a href="https://github.com/EnochAy/Powering-Data-for-the-Department-of-Energy---Building-an-ETL-Pipeline" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Project Repository</a></li>
-                        <li>Tech Stack: Python, PostgreSQL, Apache Airflow, Pandas</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">SQL Solutions</h3>
-                    <p class="text-gray-600">2022 - 05/2025</p>
-                    <img src="imagefolder/sqlsolution.jpg" alt="SQL Query Example" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Developed SQL queries for data analysis and reporting.</li>
-                        <li>Optimized database performance with stored procedures.</li>
-                        <li><a href="https://github.com/EnochAy/SQL-Solutions" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Repository</a></li>
-                        <li>Tech Stack: SQL, MySQL, PostgreSQL, SQL Server</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">JustDrink Dashboard</h3>
-                    <p class="text-gray-600">2024</p>
-                    <img src="imagefolder/justdrink-dashboard.png" alt="JustDrink Dashboard" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Developed an interactive dashboard to track beverage sales and inventory.</li>
-                        <li>Integrated SQL queries for real-time data updates.</li>
-                        <li><a href="https://public.tableau.com/views/COHORT3PRESENTATION-JUSTDRINKLTD/JUSTDRINKDASHBOARD?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Dashboard</a></li>
-                        <li>Tech Stack: Tableau, SQL</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">HR Analytics: Job Change of Data Scientists</h3>
-                    <p class="text-gray-600">2023</p>
-                    <img src="imagefolder/hranalytics.jpg" alt="HR Analytics Visualization" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Predicted data scientist job changes using machine learning models.</li>
-                        <li>Analyzed turnover factors with Python-based data exploration.</li>
-                        <li><a href="https://github.com/EnochAy/HR-ANALYTICS---DATA-SCIENTIST-JOB-CHANGE-ANALYSIS" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Notebook</a></li>
-                        <li>Tech Stack: Python, Jupyter Notebook, Pandas, Scikit-learn, Matplotlib</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">Udacity Data Investigation</h3>
-                    <p class="text-gray-600">08/2022</p>
-                    <img src="imagefolder/datainvestigation.jpg" alt="Data Investigation Visualization" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Investigated datasets to uncover insights using statistical analysis.</li>
-                        <li>Applied SQL and Python for data cleaning and exploration.</li>
-                        <li><a href="https://github.com/EnochAy/Udacity-Nanodegree-project--Data-Investigation-" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Repository</a></li>
-                        <li>Tech Stack: Python, Jupyter Notebook, SQL, Pandas, NumPy</li>
-                    </ul>
-                </div>
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <h3 class="text-xl font-semibold text-gray-800">Udacity Data Visualization</h3>
-                    <p class="text-gray-600">08/2022</p>
-                    <img src="imagefolder/datavisualization.jpg" alt="Data Visualization Dashboard" class="w-full h-48 object-cover rounded-md mb-4">
-                    <ul class="list-disc list-inside text-gray-700">
-                        <li>Created interactive visualizations to communicate data insights.</li>
-                        <li>Used Python and Tableau for dashboard development.</li>
-                        <li><a href="https://github.com/EnochAy/Udacity-Nanodegree-Data-Analyst---Data-Visualization-Project" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Repository</a></li>
-                        <li>Tech Stack: Tableau, Python, Jupyter Notebook, Matplotlib, Seaborn</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="mb-12">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Skills</h2>
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
-                <li><strong>Data & Analytics Engineering:</strong> SQL, PostgreSQL, SQL Server, MySQL, dbt, ETL, Apache Airflow, Docker, Git</li>
-                <li><strong>Data Quality & Governance:</strong> Reconciliation, Data Quality Testing, KPI Design, Data Governance</li>
-                <li><strong>BI & Analytics:</strong> Power BI (DAX), Tableau, Excel (Power Pivot)</li>
-                <li><strong>Cloud & Databases:</strong> AWS (RDS, S3, Glue), MongoDB</li>
-                <li><strong>Programming:</strong> Python, SQL, R</li>
-                <li><strong>Data Science:</strong> Machine Learning, NLP, Predictive Modeling</li>
-            </ul>
-        </section>
-
-        <!-- Certifications Section -->
-        <section id="certifications" class="mb-12">
-            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Certifications</h2>
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Data Analyst Nanodegree</h3>
-                    <p class="text-gray-600">Udacity | Issued: August 2022</p>
-                    <p class="text-gray-700">
-                        <a href="https://www.udacity.com/certificate/e/5925af1a-bfa5-11ec-9f76-cf4a3531495d" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Certificate</a>
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">AWS Machine Learning Foundations Nanodegree</h3>
-                    <p class="text-gray-600">Udacity | Issued: December 2021</p>
-                    <p class="text-gray-700">
-                        <a href="https://learn.udacity.com/courses/ud090/lessons/ff55b2b3-5e33-478e-83e8-4550b6e3e0ab/concepts/787b9921-5918-4a37-960a-949f0ba4114c?_gl=1*gk5620*_gcl_au*NzU1MzI1NDYzLjE3NDg1OTE2MTU.*_ga*MTg3NzQ0OTg0OS4xNzQ4NTkxNjE3*_ga_CF22GKVCFK*czE3NTA3NzU4NjgkbzYkZzEkdDE3NTA3NzYzMDYkajYwJGwwJGgw&lesson_tab=lesson" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Certificate</a>
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Data Visualization with Tableau</h3>
-                    <p class="text-gray-600">Udacity | Issued: 2023</p>
-                    <p class="text-gray-700">
-                        <a href="https://learn.udacity.com/courses/ud1006/lessons/a763f8b7-3635-4291-991c-c2c643425a2b/concepts/2990600d-64ee-4a51-bab7-e3332eaf72f3?_gl=1*6rtpi4*_gcl_au*NzU1MzI1NDYzLjE3NDg1OTE2MTU.*_ga*MTg3NzQ0OTg0OS4xNzQ4NTkxNjE3*_ga_CF22GKVCFK*czE3NTA3NzU4NjgkbzYkZzEkdDE3NTA3NzY3NzIkajYwJGwwJGgw&lesson_tab=lesson" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Certificate</a>
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Understanding Data Engineering</h3>
-                    <p class="text-gray-600">DataCamp | Issued: June 2025</p>
-                    <p class="text-gray-700">
-                        <a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/528b6f3ecc7449b75ba63aa7ff506403a0bf58a5" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Certificate</a>
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-xl font-semibold text-gray-800">Associate Data Scientist in R</h3>
-                    <p class="text-gray-600">DataCamp | Issued: Feb 27, 2019</p>
-                    <p class="text-gray-700">
-                        <a href="https://www.datacamp.com/statement-of-accomplishment/track/5e7f3dc7300058d20d16f178bef7af9e7e2ecb3e?raw=1" class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer">View Certificate</a>
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="text-center text-gray-600 mt-12">
-            <p>© 2026 Ayomide Fadeyi. All rights reserved.</p>
-        </footer>
+  <nav class="nav" aria-label="Main">
+    <div class="wrap">
+      <a class="logo" href="#top"><span class="logo-mark">AF</span><span>Ayomide Fadeyi</span></a>
+      <ul class="links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-primary" href="Ayomide_Fadeyi_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
     </div>
+  </nav>
 
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Data Team Lead &middot; Lagos, Nigeria</span>
+        <h1>I make payment data trustworthy.</h1>
+        <p class="lead">Data team lead specialising in analytics engineering, data quality and payment reconciliation for fintech. I build tested, auditable pipelines and the reporting that finance and operations teams rely on.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work">See my work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
+        <div class="meta"><span>6+ years in data</span><span>PostgreSQL &middot; dbt &middot; Power BI &middot; Python &middot; AWS</span></div>
+      </div>
+      <img class="portrait" src="imagefolder/ProfilePics.jpg" alt="Portrait of Ayomide Fadeyi">
+    </div>
+  </header>
+
+  <div class="strip">
+    <div class="wrap">
+      <ul class="chips" aria-label="Core skills">
+        <li>SQL</li><li>PostgreSQL</li><li>dbt</li><li>Python</li><li>Power BI</li><li>AWS</li><li>Docker</li><li>Data quality</li><li>Reconciliation</li><li>Data governance</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="results">
+    <div class="wrap">
+      <p class="kicker">Impact</p>
+      <h2>Results in numbers</h2>
+      <p class="sub">A snapshot of outcomes from my work and my open-source project.</p>
+      <div class="stats">
+        <div class="stat"><b>₦642M</b><span>reconciliation gap resolved across 9,000+ gratuity records</span></div>
+        <div class="stat"><b>56%+</b><span>reduction in query and reporting latency</span></div>
+        <div class="stat"><b>100%</b><span>of 2,801 planted issues detected, with zero false alarms (synthetic project)</span></div>
+        <div class="stat"><b>7</b><span>entities served by my team's validation and reporting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">Selected work</p>
+      <h2>Projects</h2>
+      <p class="sub">An end-to-end reconciliation platform first, then pipelines, dashboards and analysis I have built.</p>
+
+      <article class="card feature">
+        <img src="imagefolder/recon-dashboard.png" alt="Power BI dashboard from the reconciliation platform" loading="lazy">
+        <div class="body">
+          <span class="badge">Featured &middot; 11/2026</span>
+          <h3>Financial Data Quality &amp; Reconciliation Platform</h3>
+          <ul>
+            <li>End-to-end reconciliation pipeline on synthetic payroll, disbursement and bank data.</li>
+            <li>Layered dbt project: 13 models, 39 tests, six exception types with exposure amounts.</li>
+            <li>Validated against planted ground truth: 2,801 of 2,801 issues found, zero false alarms.</li>
+          </ul>
+          <p><a class="btn btn-primary" href="https://github.com/EnochAy/financial-data-reconciliation-platform" target="_blank" rel="noopener noreferrer">View repository</a></p>
+          <div class="tags"><span>Python</span><span>PostgreSQL</span><span>dbt</span><span>Docker</span><span>Power BI</span></div>
+        </div>
+      </article>
+
+      <div class="grid3">
+      <article class="card">
+        <img src="imagefolder/crypto.jpg" alt="Cryptocurrency analytics dashboard" loading="lazy">
+        <div class="body">
+          <h3>End-to-End Cryptocurrency Analytics</h3>
+          <p class="date">06/2024 - 12/2024</p>
+          <ul>
+            <li>Built a real-time ETL pipeline using the CoinMarketCap API for cryptocurrency data.</li>
+            <li>Created an interactive dashboard for real-time visualization.</li>
+          </ul>
+          <p><a href="https://github.com/EnochAy/End-to-End-Cryptocurrency-Analytics" target="_blank" rel="noopener noreferrer">View repository &rarr;</a></p>
+          <div class="tags"><span>Python</span><span>MySQL</span><span>SQLAlchemy</span><span>Dash</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="imagefolder/DepartmentofEnergy.png" alt="ETL pipeline diagram" loading="lazy">
+        <div class="body">
+          <h3>Powering Data for the Department of Energy</h3>
+          <p class="date">06/2025</p>
+          <ul>
+            <li>Designed an ETL pipeline to process energy consumption data from multiple sources into PostgreSQL.</li>
+            <li>Automated data cleaning and transformation with Python and Airflow.</li>
+          </ul>
+          <p><a href="https://github.com/EnochAy/Powering-Data-for-the-Department-of-Energy---Building-an-ETL-Pipeline" target="_blank" rel="noopener noreferrer">View repository &rarr;</a></p>
+          <div class="tags"><span>Python</span><span>PostgreSQL</span><span>Airflow</span><span>Pandas</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="imagefolder/sqlsolution.jpg" alt="SQL query example" loading="lazy">
+        <div class="body">
+          <h3>SQL Solutions</h3>
+          <p class="date">2022 - 05/2025</p>
+          <ul>
+            <li>Developed SQL queries for analysis and reporting.</li>
+            <li>Optimized database performance with stored procedures.</li>
+          </ul>
+          <p><a href="https://github.com/EnochAy/SQL-Solutions" target="_blank" rel="noopener noreferrer">View repository &rarr;</a></p>
+          <div class="tags"><span>SQL</span><span>PostgreSQL</span><span>SQL Server</span><span>MySQL</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="imagefolder/justdrink-dashboard.png" alt="JustDrink sales dashboard" loading="lazy">
+        <div class="body">
+          <h3>JustDrink Dashboard</h3>
+          <p class="date">2024</p>
+          <ul>
+            <li>Built an interactive dashboard to track beverage sales and inventory.</li>
+            <li>Integrated SQL queries for real-time data updates.</li>
+          </ul>
+          <p><a href="https://public.tableau.com/views/COHORT3PRESENTATION-JUSTDRINKLTD/JUSTDRINKDASHBOARD?:language=en-US&amp;:sid=&amp;:redirect=auth&amp;:display_count=n&amp;:origin=viz_share_link" target="_blank" rel="noopener noreferrer">View dashboard &rarr;</a></p>
+          <div class="tags"><span>Tableau</span><span>SQL</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="imagefolder/hranalytics.jpg" alt="HR analytics visualization" loading="lazy">
+        <div class="body">
+          <h3>HR Analytics: Job Change of Data Scientists</h3>
+          <p class="date">2023</p>
+          <ul>
+            <li>Predicted data scientist job changes with machine learning models.</li>
+            <li>Analyzed turnover factors with Python-based exploration.</li>
+          </ul>
+          <p><a href="https://github.com/EnochAy/HR-ANALYTICS---DATA-SCIENTIST-JOB-CHANGE-ANALYSIS" target="_blank" rel="noopener noreferrer">View notebook &rarr;</a></p>
+          <div class="tags"><span>Python</span><span>scikit-learn</span><span>Pandas</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="imagefolder/datainvestigation.jpg" alt="Data investigation visualization" loading="lazy">
+        <div class="body">
+          <h3>Udacity Data Investigation</h3>
+          <p class="date">08/2022</p>
+          <ul>
+            <li>Investigated datasets for insights using statistical analysis.</li>
+            <li>Applied SQL and Python for cleaning and exploration.</li>
+          </ul>
+          <p><a href="https://github.com/EnochAy/Udacity-Nanodegree-project--Data-Investigation-" target="_blank" rel="noopener noreferrer">View repository &rarr;</a></p>
+          <div class="tags"><span>Python</span><span>SQL</span><span>NumPy</span></div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <p class="kicker">How I work</p>
+      <h2>Trust the number, then show why</h2>
+      <p class="sub">Four habits behind the reconciliation project and my day-to-day work.</p>
+      <div class="grid4">
+        <div class="principle"><span class="n">1</span><h3>Rules as code</h3><p>Business rules live in tested SQL, not in spreadsheets nobody can audit.</p></div>
+        <div class="principle"><span class="n">2</span><h3>Test everything</h3><p>Keys, relationships and accepted values are checked on every build.</p></div>
+        <div class="principle"><span class="n">3</span><h3>Prove it</h3><p>Detection logic is validated against known ground truth, not just eyeballed.</p></div>
+        <div class="principle"><span class="n">4</span><h3>Explain it</h3><p>Decisions, assumptions and limits are documented next to the work.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="kicker">Experience</p>
+      <h2>Where I have worked</h2>
+      <p class="sub">Data leadership, reconciliation and database engineering across fintech and enterprise teams.</p>
+      <div class="timeline">
+    <article class="job">
+      <header><h3>Team Lead, Data Management, Analytics &amp; Transaction Monitoring</h3><span class="when">12/2025 - Present</span></header>
+      <p class="where">Proximaforte Limited, Lagos</p>
+      <ul>
+        <li>Lead a team of two serving 7 entities: pre-payment validation of payment records, gratuity processing and public-disbursement reporting.</li>
+        <li>Lead the design of an enterprise data warehouse consolidating e-commerce, payment gateway, disbursement, digital bank, POS and reconciliation data.</li>
+        <li>Reduced query and reporting latency by 56%+ through PostgreSQL and SQL Server optimisation on AWS RDS.</li>
+        <li>Set data strategy, governance and analytics roadmaps; mentor the team on SQL, BI and data quality practice.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header><h3>Data Specialist</h3><span class="when">07/2025 - Present</span></header>
+      <p class="where">Proximaforte Limited, Lagos</p>
+      <ul>
+        <li>Resolved a ₦642M gap across 9,000+ gratuity payment records (2011-2024) with 100% accuracy, working with finance and field teams.</li>
+        <li>Delivered Power BI reporting on payment KPIs, transaction volume and settlement efficiency for the payment gateway (Payxy).</li>
+        <li>Re-engineered Optima reporting with PostgreSQL functions and stored procedures, replacing complex DAX models.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header><h3>Database Administrator</h3><span class="when">03/2025 - 07/2025</span></header>
+      <p class="where">Contec Global Limited, Lagos</p>
+      <ul>
+        <li>Supported migration from on-premise SQL Server to AWS RDS PostgreSQL, reducing operating costs by 30%.</li>
+        <li>Designed SQL Server AlwaysOn availability groups and failover clustering, ensuring 99.99% uptime.</li>
+        <li>Optimised database workloads, improving query response times by 40%.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header><h3>Demand Planner</h3><span class="when">01/2024 - 02/2025</span></header>
+      <p class="where">AAVA Brands Limited, Lagos</p>
+      <ul>
+        <li>Built a predictive demand forecasting model and led the team in automating demand planning with Excel Power Pivot (DAX), raising efficiency by 60%.</li>
+        <li>Established a Sales and Operations Planning (S&amp;OP) process.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <header><h3>Data Analyst, Sales</h3><span class="when">08/2022 - 12/2023</span></header>
+      <p class="where">Hayat Kimya Limited, Lagos</p>
+      <ul>
+        <li>Delivered sales analysis, forecasting and reporting across 100+ SKUs, supporting average month-on-month volume growth of 1.5%.</li>
+        <li>Built sales reporting structures and ran data extraction and transformation with Power Query.</li>
+      </ul>
+    </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="wrap">
+      <p class="kicker">Skills and learning</p>
+      <h2>Tools I use</h2>
+      <p class="sub">Always learning, always testing.</p>
+      <div class="grid3" style="margin-bottom:36px">
+        <div class="skillbox"><h3>Data and analytics engineering</h3><p>SQL, PostgreSQL, SQL Server, MySQL, dbt, ETL, Apache Airflow, Docker, Git</p></div>
+        <div class="skillbox"><h3>Data quality and governance</h3><p>Reconciliation, data quality testing, KPI design, data governance</p></div>
+        <div class="skillbox"><h3>BI and analytics</h3><p>Power BI (DAX), Tableau, Excel (Power Pivot)</p></div>
+        <div class="skillbox"><h3>Cloud and databases</h3><p>AWS (RDS, S3, Glue), MongoDB</p></div>
+        <div class="skillbox"><h3>Programming</h3><p>Python, SQL, R</p></div>
+        <div class="skillbox"><h3>Data science</h3><p>Machine learning, NLP, predictive modelling</p></div>
+      </div>
+      <h3 style="margin:0 0 14px">Certifications</h3>
+      <div class="grid2">
+      <div class="cert"><div><b>Data Analyst Nanodegree</b><span>Udacity | August 2022</span></div><a href="https://www.udacity.com/certificate/e/5925af1a-bfa5-11ec-9f76-cf4a3531495d" target="_blank" rel="noopener noreferrer">View &rarr;</a></div>
+      <div class="cert"><div><b>Understanding Data Engineering</b><span>DataCamp | June 2025</span></div><a href="https://www.datacamp.com/completed/statement-of-accomplishment/course/528b6f3ecc7449b75ba63aa7ff506403a0bf58a5" target="_blank" rel="noopener noreferrer">View &rarr;</a></div>
+      <div class="cert"><div><b>Data Visualization with Tableau</b><span>Udacity | 2023</span></div><a href="https://learn.udacity.com/courses/ud1006/lessons/a763f8b7-3635-4291-991c-c2c643425a2b/concepts/2990600d-64ee-4a51-bab7-e3332eaf72f3?_gl=1*6rtpi4*_gcl_au*NzU1MzI1NDYzLjE3NDg1OTE2MTU.*_ga*MTg3NzQ0OTg0OS4xNzQ4NTkxNjE3*_ga_CF22GKVCFK*czE3NTA3NzU4NjgkbzYkZzEkdDE3NTA3NzY3NzIkajYwJGwwJGgw&amp;lesson_tab=lesson" target="_blank" rel="noopener noreferrer">View &rarr;</a></div>
+      <div class="cert"><div><b>AWS Machine Learning Foundations Nanodegree</b><span>Udacity | December 2021</span></div><a href="https://learn.udacity.com/courses/ud090/lessons/ff55b2b3-5e33-478e-83e8-4550b6e3e0ab/concepts/787b9921-5918-4a37-960a-949f0ba4114c?_gl=1*gk5620*_gcl_au*NzU1MzI1NDYzLjE3NDg1OTE2MTU.*_ga*MTg3NzQ0OTg0OS4xNzQ4NTkxNjE3*_ga_CF22GKVCFK*czE3NTA3NzU4NjgkbzYkZzEkdDE3NTA3NzYzMDYkajYwJGwwJGgw&amp;lesson_tab=lesson" target="_blank" rel="noopener noreferrer">View &rarr;</a></div>
+      <div class="cert"><div><b>Associate Data Scientist in R</b><span>DataCamp | February 2019</span></div><a href="https://www.datacamp.com/statement-of-accomplishment/track/5e7f3dc7300058d20d16f178bef7af9e7e2ecb3e?raw=1" target="_blank" rel="noopener noreferrer">View &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <p class="kicker" style="color:var(--highlight)">Contact</p>
+        <h2>Let's talk about your data</h2>
+        <p>If you want to compare notes on reconciliation, data quality or analytics engineering, send me a message. I also run DataBridge Talent NG, which connects data professionals with opportunities.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:ayomide.fadeyi1@gmail.com">Email me</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/ayomide-fadeyi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/EnochAy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Ayomide Fadeyi &middot; Lagos, Nigeria &middot; <a href="#top">Back to top</a></div>
+  </footer>
 </body>
 </html>
